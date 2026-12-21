@@ -1,0 +1,79 @@
+Dual Licence Notice
+===================
+
+This repository contains both software and compiled historical datasets. They
+are licensed separately as follows.
+
+1. Software and Source Code (MIT License)
+-----------------------------------------
+
+All source code in `site/index.html`, `site/css/`, `site/js/`, `scripts/`, and
+`tools/` is released under the MIT License.
+
+Copyright (c) 2026 Maelkolb
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. Historical Datasets and Cartographic Outputs (CC BY 4.0)
+-----------------------------------------------------------
+
+Unless noted otherwise below, the compiled historical datasets, GeoJSON layers,
+JSON reports, and shaded-relief images in `data/`, `geo/`, `site/data/`, and
+`site/img/` are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+
+  https://creativecommons.org/licenses/by/4.0/
+
+When reusing these datasets or map outputs, please credit the project and the
+underlying 1870 source:
+
+  Reuß j. L. 1870 — Historischer Handatlas (Maelkolb, 2026), based on Georg
+  Brückner, Landes- und Volkskunde des Fürstenthums Reuß jüngerer Linie,
+  Theil 1–2 (Gera, 1870).
+
+
+3. Primary Historical Source and Third-Party Attributions
+---------------------------------------------------------
+
+Primary historical source (public domain):
+- Georg Brückner, Landes- und Volkskunde des Fürstenthums Reuß jüngerer Linie,
+  Theil 1–2 (Gera: Verlag von F. E. Köhler, 1870). Digital text edition:
+  https://maelkolb.github.io/Thuringia-digital-edition/
+
+Elevation model:
+- Shaded relief and elevation contours were derived from AWS Terrain Tiles
+  (Mapzen Terrarium DEM, zoom level 12, approximately 22 m native resolution),
+  which aggregate public elevation datasets including SRTM, GMTED, ETOPO1, and
+  EU-DEM. See https://registry.opendata.aws/terrain-tiles/ for full source
+  attributions.
+
+Vector geometry base:
+- Historical Flur boundaries, woodland extents, rivers, and pond shorelines
+  incorporate geometry derived from OpenStreetMap data
+  (© OpenStreetMap contributors, Open Database License / ODbL:
+  https://www.openstreetmap.org/copyright), reconstructed to reflect the 1870
+  territorial extent and pre-reservoir river courses recorded by Brückner.
+
+Vendored third-party software and typefaces (`site/vendor/`):
+- Leaflet (site/vendor/leaflet/): BSD 2-Clause License,
+  © Volodymyr Agafonkin.
+- Source Serif 4 and Source Sans 3 (site/vendor/fonts/): SIL Open Font
+  License 1.1 (see site/vendor/fonts/OFL-source-serif.txt), © Adobe.
+- IBM Plex Mono (site/vendor/fonts/): SIL Open Font License 1.1, © IBM Corp.

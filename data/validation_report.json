@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-12-20T23:47:09Z",
+  "version": "handatlas-1.0",
+  "status": "PASS",
+  "checks": {
+    "invalid_geometries": 0,
+    "fluren_overlaps_gt_0_0001_km2": 0,
+    "fluren_max_overlap_km2": 0.0,
+    "brueckner_1867_census_parity": true,
+    "brueckner_1867_totals": {
+      "Gera": 38147,
+      "Schleiz": 27368,
+      "Lobenstein-Ebersdorf": 22359
+    },
+    "broken_place_refs": 0,
+    "broken_river_refs": 0,
+    "broken_pond_refs": 0,
+    "broken_edition_urls": 0,
+    "zero_quote_places": 0,
+    "modern_violations": 0,
+    "modern_violations_found": [],
+    "atlas_core_mb": 6.192,
+    "atlas_core_under_8_5mb": true,
+    "atlas_dossiers_mb": 5.906,
+    "geojson_export_count": 10,
+    "hillshade_dimensions": "2700x3030",
+    "hillshade_light_kb": 685.6,
+    "hillshade_dark_kb": 457.1,
+    "contours_major_kb": 170.7,
+    "contours_detail_kb": 418.1,
+    "forests_organic_kb": 562.2
+  },
+  "counts": {
+    "fluren_1870": 177,
+    "places_total": 269,
+    "territories_1870": 5,
+    "justizaemter_1870": 8,
+    "parochien_1870": 70,
+    "geology_1870": 8,
+    "forests_organic_1870": 26,
+    "dialect_zones_1870": 3,
+    "rivers_uhq": 47,
+    "ponds_uhq": 220,
+    "watersheds": 2,
+    "quotes_total": 7387,
+    "transect_points": 160,
+    "points_by_layer": {
+      "peaks": 589,
+      "climate": 9,
+      "flora_fauna": 504,
+      "crops": 130,
+      "livestock": 147,
+      "mining": 72,
+      "industry": 204,
+      "monuments": 544,
+      "wuestungen": 183,
+      "events": 1111
+    }
+  },
+  "geometry_layers": [
+    {
+      "layer": "fluren_1870",
+      "features": 177,
+      "invalid": 0
+    },
+    {
+      "layer": "territories_1870",
+      "features": 5,
+      "invalid": 0
+    },
+    {
+      "layer": "justizaemter_1870",
+      "features": 8,
+      "invalid": 0
+    },
+    {
+      "layer": "parochien_1870",
+      "features": 70,
+      "invalid": 0
+    },
+    {
+      "layer": "geology_1870",
+      "features": 8,
+      "invalid": 0
+    },
+    {
+      "layer": "forests_organic_1870",
+      "features": 26,
+      "invalid": 0
+    },
+    {
+      "layer": "dialect_zones_1870",
+      "features": 3,
+      "invalid": 0
+    },
+    {
+      "layer": "contours_major",
+      "features": 6,
+      "invalid": 0
+    },
+    {
+      "layer": "contours_detail",
+      "features": 18,
+      "invalid": 0
+    },
+    {
+      "layer": "rivers_uhq",
+      "features": 47,
+      "invalid": 0
+    },
+    {
+      "layer": "ponds_uhq",
+      "features": 220,
+      "invalid": 0
+    },
+    {
+      "layer": "watershed_divide",
+      "features": 2,
+      "invalid": 0
+    },
+    {
+      "layer": "transport_1870",
+      "features": 13,
+      "invalid": 0
+    },
+    {
+      "layer": "dialect_isoglosses",
+      "features": 4,
+      "invalid": 0
+    },
+    {
+      "layer": "parish_links",
+      "features": 131,
+      "invalid": 0
+    }
+  ],
+  "geojson_exports_bytes": {
+    "fluren_1870.geojson": 765147,
+    "territories_1870.geojson": 133323,
+    "justizaemter_1870.geojson": 162448,
+    "parochien_1870.geojson": 372672,
+    "geology_1870.geojson": 217789,
+    "forests_organic_1870.geojson": 594268,
+    "dialect_zones_1870.geojson": 141496,
+    "contours_major.geojson": 174838,
+    "rivers_uhq.geojson": 135601,
+    "ponds_uhq.geojson": 135105
+  }
+}
