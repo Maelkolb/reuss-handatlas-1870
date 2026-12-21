@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" id="meta-theme-color" content="#f6f2e8">
+  <meta name="description" content="Reuß jüngerer Linie 1870 — Historischer Handatlas nach Georg Brückner">
+  <title>Reuß j. L. 1870 — Historischer Handatlas</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f6f2e8' stroke='%238f2e34' stroke-width='2'/%3E%3Cpath d='M16 4 L19 14 L28 16 L19 18 L16 28 L13 18 L4 16 L13 14 Z' fill='%238f2e34'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23f6f2e8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+  <a class="skip-link" href="#map" data-i18n="skip_to_map">Zur Karte springen</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <button type="button" class="brand-btn" id="btn-home" aria-label="Gesamtansicht wiederherstellen">
+        <span class="brand-title" translate="no">Reuß j. L. 1870</span>
+      </button>
+    </div>
+
+    <nav class="theme-nav" aria-label="Kartenthemen" id="theme-nav" role="tablist">
+      <button type="button" class="theme-tab is-active" role="tab" aria-selected="true" data-theme-id="land"><span class="tab-full" data-i18n="tab_land">Land</span><span class="tab-short" data-i18n="tab_short_land">Land</span></button>
+      <button type="button" class="theme-tab" role="tab" aria-selected="false" data-theme-id="natur"><span class="tab-full" data-i18n="tab_natur">Natur</span><span class="tab-short" data-i18n="tab_short_natur">Natur</span></button>
+      <button type="button" class="theme-tab" role="tab" aria-selected="false" data-theme-id="wald_wasser"><span class="tab-full" data-i18n="tab_wald_wasser">Wald &amp; Wasser</span><span class="tab-short" data-i18n="tab_short_wald_wasser">Wald &amp; Wasser</span></button>
+      <button type="button" class="theme-tab" role="tab" aria-selected="false" data-theme-id="agrar"><span class="tab-full" data-i18n="tab_agrar">Agrar</span><span class="tab-short" data-i18n="tab_short_agrar">Agrar</span></button>
+      <button type="button" class="theme-tab" role="tab" aria-selected="false" data-theme-id="volk"><span class="tab-full" data-i18n="tab_volk">Volk</span><span class="tab-short" data-i18n="tab_short_volk">Volk</span></button>
+      <button type="button" class="theme-tab" role="tab" aria-selected="false" data-theme-id="kultur_geschichte"><span class="tab-full" data-i18n="tab_kultur_geschichte">Gewerbe &amp; Geschichte</span><span class="tab-short" data-i18n="tab_short_kultur_geschichte">Kultur</span></button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="search-wrap" id="search-wrap">
+        <button type="button" class="action-btn search-toggle" id="btn-search-toggle" aria-expanded="false" aria-controls="search-box" aria-label="Suche öffnen">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.7 10.7 L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span class="action-label" data-i18n="search_btn">Suche</span>
+        </button>
+        <div class="search-box" id="search-box" hidden>
+          <label class="sr-only" for="search-input" data-i18n="search_label">Orte, Flüsse, Teiche, Forste oder Parochien suchen</label>
+          <input type="search" id="search-input" name="atlas_search" autocomplete="off" spellcheck="false" placeholder="Schleiz, Saale, Hausteich…">
+          <button type="button" class="search-clear" id="btn-search-clear" aria-label="Suche schließen">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 M12 4 L4 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+          <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+        </div>
+      </div>
+
+      <button type="button" class="action-btn" id="btn-overview" aria-expanded="false" aria-controls="overview-sheet">
+        <span data-i18n="overview_btn">Überblick</span>
+      </button>
+
+      <button type="button" class="action-btn compact-btn" id="btn-lang" aria-label="Sprache wechseln">EN</button>
+
+      <button type="button" class="action-btn icon-only-btn" id="btn-theme" aria-label="Dunkles Erscheinungsbild umschalten" aria-pressed="false">
+        <svg class="icon icon-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 10.2A5.5 5.5 0 0 1 5.8 3.4a5.5 5.5 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="atlas-stage" id="atlas-stage">
+    <div id="map" class="map-canvas" tabindex="0" role="application" aria-label="Historische Karte des Fürstenthums Reuß jüngerer Linie 1870"></div>
+
+    <div class="neatline" aria-hidden="true"></div>
+
+    <div class="subview-bar" id="subview-bar" role="group" aria-label="Kartenebene wählen"></div>
+
+    <div class="era-bar" id="era-bar" role="group" aria-label="Zeitraum wählen" hidden></div>
+
+    <div class="map-chrome-bl" aria-hidden="false">
+      <div class="compass-rose" aria-hidden="true" title="Nord">
+        <svg viewBox="0 0 42 42" width="38" height="38">
+          <circle cx="21" cy="21" r="18" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
+          <path d="M21 5 L23.8 21 L21 18.5 L18.2 21 Z" fill="currentColor"/>
+          <path d="M21 37 L23.4 21 L21 23.5 L18.6 21 Z" fill="none" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M9 21 L33 21" stroke="currentColor" stroke-width="0.7" opacity="0.55"/>
+          <text x="21" y="4.2" text-anchor="middle" font-size="6.2" font-family="Source Serif 4, Georgia, serif" fill="currentColor">N</text>
+        </svg>
+      </div>
+      <div class="scale-bar" id="scale-bar" aria-label="Kartenmaßstab">
+        <div class="scale-row">
+          <div class="scale-track" id="scale-km-track"><span class="scale-seg-a"></span><span class="scale-seg-b"></span></div>
+          <span class="scale-label" id="scale-km-label">10&nbsp;km</span>
+        </div>
+        <div class="scale-row scale-row-meilen">
+          <div class="scale-track" id="scale-meilen-track"><span class="scale-seg-a"></span><span class="scale-seg-b"></span></div>
+          <span class="scale-label" id="scale-meilen-label">1&nbsp;geogr.&nbsp;Meile</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-chrome-br" id="map-chrome-br">
+      <aside class="legend-panel" id="legend-panel" aria-label="Kartenlegende">
+        <div class="legend-head">
+          <h2 class="legend-title" id="legend-title">Landestheile 1870</h2>
+          <button type="button" class="legend-toggle" id="btn-legend-toggle" aria-expanded="true" aria-controls="legend-body" aria-label="Legende einklappen">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 L8 10.5 L12 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="legend-body" id="legend-body"></div>
+      </aside>
+
+      <div class="zoom-stack" role="group" aria-label="Kartenansicht steuern">
+        <button type="button" class="zoom-btn" id="btn-zoom-in" aria-label="Vergrößern">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="zoom-btn" id="btn-zoom-out" aria-label="Verkleinern">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="zoom-btn zoom-fit" id="btn-zoom-fit" aria-label="Gesamtgebiet einpassen">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hover-tip" id="hover-tip" role="status" aria-live="polite" hidden></div>
+
+    <aside class="reader-sheet" id="reader-sheet" aria-label="Detailansicht" aria-hidden="true">
+      <div class="reader-topbar">
+        <div class="reader-crumb" id="reader-crumb"></div>
+        <button type="button" class="sheet-close" id="btn-reader-close" aria-label="Ansicht schließen">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 M12 4 L4 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="reader-scroll" id="reader-body"></div>
+    </aside>
+
+    <div class="overview-backdrop" id="overview-backdrop" hidden></div>
+    <section class="overview-sheet" id="overview-sheet" role="dialog" aria-modal="true" aria-labelledby="overview-heading" hidden>
+      <div class="overview-head">
+        <div>
+          <h1 class="overview-title" id="overview-heading" data-i18n="overview_heading">Überblick: Fürstenthum Reuß j. L. 1870</h1>
+          <p class="overview-sub" data-i18n="overview_sub">Nach Georg Brückner, Landes- und Volkskunde (Gera 1870)</p>
+        </div>
+        <button type="button" class="sheet-close" id="btn-overview-close" aria-label="Überblick schließen">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 M12 4 L4 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="overview-scroll" id="overview-body"></div>
+    </section>
+
+    <div class="status-notice" id="status-notice" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="data/atlas_core.js"></script>
+  <script src="data/atlas_dossiers.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/styles.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/overview.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
